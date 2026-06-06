@@ -1040,10 +1040,28 @@ function closeMob(){document.getElementById('mob').classList.remove('open');}
 
 /* ══ SEND ══ */
 document.getElementById('sendBtn').addEventListener('click',function(){
+  var name=document.querySelectorAll('input[type="text"]')[0].value;
+  var email=document.querySelector('input[type="email"]').value;
+  var subject=document.querySelectorAll('input[type="text"]')[1].value;
+  var message=document.querySelector('textarea').value;
+  if(!name||!email||!message){alert('Please fill all fields!');return;}
   var sp=this.querySelector('span');
-  sp.textContent='Sent! ✓';
-  this.style.boxShadow='0 8px 30px rgba(52,211,153,.4)';
-  setTimeout(function(){sp.textContent='Send Message →';this.style.boxShadow='';}.bind(this),3000);
+  var btn=this;
+  sp.textContent='Sending...';
+  fetch('https://formspree.io/f/xqeopzlb',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:name,email:email,subject:subject,message:message})
+  }).then(function(r){
+    if(r.ok){
+      sp.textContent='Sent! ✓';
+      btn.style.boxShadow='0 8px 30px rgba(52,211,153,.4)';
+    }else{
+      sp.textContent='Failed. Email me directly!';
+    }
+  }).catch(function(){
+    sp.textContent='Failed. Email me directly!';
+  });
 });
 </script>
 </body>
