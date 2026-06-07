@@ -1,6 +1,6 @@
 # Chandrakant Hota — Portfolio
 
-🌐 **Live Site:** [your-url.vercel.app](https://chandrakanthota.vercel.app)
+🌐 **Live Site:** [chandrakanthota.vercel.app](https://chandrakanthota.vercel.app)
 
 ## About
 Personal portfolio showcasing my skills, projects, and experience as a BCA student specializing in Data Science and Full Stack Development.
